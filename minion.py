@@ -1,7 +1,4 @@
-import numpy as np
-
 from manager import QueueClient
-from task import Task
 
 
 class Minion(QueueClient):
@@ -16,4 +13,3 @@ class Minion(QueueClient):
 
 if __name__ == "__main__":
     minion = Minion()
-    
