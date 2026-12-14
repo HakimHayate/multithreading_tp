@@ -4,12 +4,14 @@ from manager import QueueClient
 class Minion(QueueClient):
     def __init__(self):
         super().__init__()
-        self.task = self.tasks_queue.get()
 
     def execute(self):
-        self.task.work()
-        self.result_queue.put(self.task)
+        while True:
+            task = self.task_queue.get()
+            task.work()
+            self.result_queue.put(task)
 
 
 if __name__ == "__main__":
     minion = Minion()
+    minion.execute()

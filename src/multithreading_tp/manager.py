@@ -19,6 +19,10 @@ class QueueClient:
     def __init__(self):
         manager = BaseManager(address=("localhost", 8000), authkey=b"abc")
         manager.connect()
+        
+        BaseManager.register("get_task_queue")
+        BaseManager.register("get_result_queue")
+
 
         self.task_queue = manager.get_task_queue()
         self.result_queue = manager.get_result_queue()
