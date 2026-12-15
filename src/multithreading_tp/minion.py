@@ -15,3 +15,4 @@ class Minion(QueueClient):
 if __name__ == "__main__":
     minion = Minion()
     minion.execute()
+
